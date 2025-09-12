@@ -19,6 +19,8 @@ def main():
                 return
 
         pygame.Surface.fill(screen, color=(0, 0, 0))
+
+        player.update(dt)
         player.draw(screen)
 
         pygame.display.flip()
