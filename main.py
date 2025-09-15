@@ -44,6 +44,9 @@ def main():
         for obj in drawable:
             obj.draw(screen)
         for ast in asteroids:
+            if not ast.alive():
+                continue
+
             if ast.check_collision(player):
                 print("Game Over!")
                 sys.exit()
@@ -52,6 +55,7 @@ def main():
                 if ast.check_collision(s):
                     s.kill()
                     ast.kill()
+                    break
 
         pygame.display.flip()
         dt = clock.tick(60)/1000
