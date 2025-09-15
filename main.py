@@ -1,3 +1,5 @@
+import sys
+
 import pygame
 
 from asteroidfield import AsteroidField
@@ -38,6 +40,10 @@ def main():
             obj.update(dt)
         for obj in drawable:
             obj.draw(screen)
+        for obj in asteroids:
+            if obj.check_collision(player):
+                print("Game Over!")
+                sys.exit()
 
         pygame.display.flip()
         dt = clock.tick(60)/1000
