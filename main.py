@@ -5,7 +5,7 @@ import pygame
 from asteroidfield import AsteroidField
 from asteroid import Asteroid
 from constants import *
-from player import Player
+from player import Player, Shot
 
 def main():
     print("Starting Asteroids!" )
@@ -28,6 +28,9 @@ def main():
 
     AsteroidField.containers = updatable
     field = AsteroidField()
+
+    shots = pygame.sprite.Group()
+    Shot.containers = (updatable, drawable)
 
     while True:
         for event in pygame.event.get():
