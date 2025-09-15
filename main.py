@@ -30,7 +30,7 @@ def main():
     field = AsteroidField()
 
     shots = pygame.sprite.Group()
-    Shot.containers = (updatable, drawable)
+    Shot.containers = (shots, updatable, drawable)
 
     while True:
         for event in pygame.event.get():
@@ -43,10 +43,15 @@ def main():
             obj.update(dt)
         for obj in drawable:
             obj.draw(screen)
-        for obj in asteroids:
-            if obj.check_collision(player):
+        for ast in asteroids:
+            if ast.check_collision(player):
                 print("Game Over!")
                 sys.exit()
+
+            for s in shots:
+                if ast.check_collision(s):
+                    s.kill()
+                    ast.kill()
 
         pygame.display.flip()
         dt = clock.tick(60)/1000
