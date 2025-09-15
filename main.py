@@ -54,7 +54,7 @@ def main():
             for s in shots:
                 if ast.check_collision(s):
                     s.kill()
-                    ast.kill()
+                    ast.split()
                     break
 
         pygame.display.flip()
